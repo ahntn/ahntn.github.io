@@ -31,7 +31,7 @@ The portfolio is presented as software documentation: each app is a service with
 
 ## Capabilities and Constraints
 
-- Pages: Overview, Projects (list and detail), Writing (list, posts, RSS), Changelog, About, Resume (PDF link plus printable HTML), Contact (footer and Overview).
+- Pages: Overview, Projects (list and detail), Writing (list, posts, RSS), Changelog (generated from npm releases), About, Resume (PDF link plus printable HTML), Contact (footer and Overview).
 - Static output only. No backend, trackers or cookie banner. Static search with Pagefind.
 - Contact is social links only: GitHub, LinkedIn, Gambasoft. No email address is published, no contact form. The primary contact button goes to LinkedIn. (Confirmed by Anh.)
 - Project "Code" link: optional per project, hidden when empty. (Confirmed by Anh.)

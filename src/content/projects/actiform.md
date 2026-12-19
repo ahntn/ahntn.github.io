@@ -7,6 +7,7 @@ role: 'Author'
 status: in-development
 version: '0.1.3'
 updated: 2026-12-18
+npm: [actiform, actiform-mcp]
 stack: [TypeScript, XState, React, Zod, MCP]
 demo: https://ahntn.github.io/actiform/
 code: https://github.com/ahntn/actiform

@@ -2,6 +2,7 @@
 import Docs from '../layouts/Docs.astro';
 import Plate from '../components/Plate.astro';
 import PostRow from '../components/PostRow.astro';
+import ComingSoon from '../components/ComingSoon.astro';
 import { siteConfig } from '../../site.config';
 import { getPosts, getProjects } from '../lib/content';
 import { getReadingTime } from '../lib/reading-time';
@@ -10,7 +11,6 @@ import { absolute, withBase } from '../lib/url';
 const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
 const posts = (await getPosts()).slice(0, 2);
 const postTimes = await Promise.all(posts.map(getReadingTime));
-const isDev = import.meta.env.DEV;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -90,22 +90,18 @@ const jsonLd = {
         </section>
       )}
 
-      {(posts.length > 0 || isDev) && (
-        <section aria-labelledby="writing">
-          <h2 id="writing">Latest writing</h2>
-          {posts.map((post, index) => (
-            <PostRow post={post} readingTime={postTimes[index]} />
-          ))}
-          {posts.length === 0 && (
-            <p class="todo-box">
-              TODO: publish a first post (hidden in production while empty).
-            </p>
-          )}
+      <section aria-labelledby="writing">
+        <h2 id="writing">Latest writing</h2>
+        {posts.map((post, index) => (
+          <PostRow post={post} readingTime={postTimes[index]} />
+        ))}
+        {posts.length === 0 && <ComingSoon />}
+        {posts.length > 0 && (
           <p class="more">
             <a href={withBase('/writing')}>All writing</a>
           </p>
-        </section>
-      )}
+        )}
+      </section>
 
       <section aria-labelledby="contact">
         <h2 id="contact">Contact</h2>

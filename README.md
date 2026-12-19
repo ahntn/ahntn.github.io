@@ -43,11 +43,11 @@ The file name is the URL slug. Reading time, RSS (`/rss.xml`), the social image 
 
 ## Adding a project
 
-Create `src/content/projects/my-project.md`. Frontmatter: `title`, `summary`, `stack`, `status` (`in-production`, `in-development`, `prototype`, `retired`), `version`, `updated`, `order`, `featured`, `draft`, and optionally `role`, `demo`, `code`, `diagram` + `diagramAlt` (Fig. 1, a file in `public/`), `image` + `imageAlt`, `video`. Leave `code` out for private repos; the layout handles it. The body uses the sections Overview, Problem, Architecture, Stack, Key decisions, What I learned. Set `draft: false` to publish. A published project missing `status`, `version`, `updated` or `stack` shows a TODO and fails the build.
+Create `src/content/projects/my-project.md`. Frontmatter: `title`, `summary`, `stack`, `npm` (published package names), `status` (`in-production`, `in-development`, `prototype`, `retired`), `version`, `updated`, `order`, `featured`, `draft`, and optionally `role`, `demo`, `code`, `image` + `imageAlt`, `video`. Leave `code` out for private repos; the layout handles it. The body uses the sections Overview, Problem, Architecture, Stack, Key decisions, What I learned. Set `draft: false` to publish. A published project missing `status`, `version`, `updated` or `stack` shows a TODO and fails the build.
 
-## Adding a changelog entry
+## Changelog
 
-Create `src/content/changelog/2026-02-01-short-title.md` with `title`, `date` and optionally `draft`. Entries are grouped by year, newest first.
+The changelog is generated from npm releases of the packages listed in a project's `npm` frontmatter field. There is nothing to write. The deploy workflow rebuilds daily to pick up new releases. GitHub pauses scheduled workflows in a public repo after 60 days without activity; re-enable it in the Actions tab.
 
 ## Search
 
@@ -76,7 +76,7 @@ Edit or upload a file on github.com and commit to `main`. The deploy workflow pu
 | To change | Edit |
 | --- | --- |
 | Work history, education, skills | `src/data/experience.ts`, `src/data/skills.ts` |
-| A project, post or changelog entry | A file in `src/content/` |
+| A project or post | A file in `src/content/` |
 | Headline, links | `site.config.ts` |
 | Resume PDF | Upload `public/resume.pdf` |
 

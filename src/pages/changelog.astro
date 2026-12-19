@@ -1,61 +1,49 @@
 ---
-import { render } from 'astro:content';
 import Docs from '../layouts/Docs.astro';
-import { formatDate, getChangelog } from '../lib/content';
+import ComingSoon from '../components/ComingSoon.astro';
+import { formatDate } from '../lib/content';
+import { getReleases } from '../lib/releases';
 
-const entries = await getChangelog();
-const rendered = await Promise.all(
-  entries.map(async function load(entry) {
-    const { Content } = await render(entry);
-    return { entry, Content };
-  }),
-);
-const years = [...new Set(entries.map((e) => e.data.date.getUTCFullYear()))];
+const releases = await getReleases();
+const years = [...new Set(releases.map((r) => r.date.getUTCFullYear()))];
 const headings = years.map((year) => ({ slug: `y${year}`, text: String(year) }));
 ---
 
 <Docs
   title="Changelog"
-  description="Dated notes on what Anh Nguyen shipped, newest first."
+  description="Releases of the open-source packages by Anh Nguyen, newest first."
   path="/changelog"
   crumbs={[{ label: 'Home', href: '/' }, { label: 'Changelog' }]}
   headings={headings}
 >
   <h1>Changelog</h1>
-  <p class="prose">What I shipped, newest first.</p>
+  <p class="prose">Releases of my open-source packages, newest first.</p>
   {years.map(function renderYear(year) {
     return (
       <section aria-labelledby={`y${year}`}>
         <h2 id={`y${year}`}>{year}</h2>
-        {rendered
-          .filter((r) => r.entry.data.date.getUTCFullYear() === year)
-          .map(function renderEntry(item) {
+        {releases
+          .filter((r) => r.date.getUTCFullYear() === year)
+          .map(function renderRelease(release) {
             return (
-              <article id={item.entry.id} class="entry">
+              <article class="entry">
                 <p class="label tabular">
-                  <time datetime={item.entry.data.date.toISOString()}>
-                    {formatDate(item.entry.data.date)}
+                  <time datetime={release.date.toISOString()}>
+                    {formatDate(release.date)}
                   </time>
                 </p>
-                <h3>{item.entry.data.title}</h3>
-                <div class="prose">
-                  <item.Content />
-                </div>
+                <h3>
+                  <a href={release.url} rel="noopener">
+                    {release.name} {release.version}
+                  </a>
+                </h3>
               </article>
             );
           })}
       </section>
     );
   })}
-  {entries.length === 0 && (
-    <p class="prose" style="margin-top:2rem">
-      {import.meta.env.DEV ? (
-        <span class="todo-box">TODO: no changelog entries yet.</span>
-      ) : (
-        'Nothing shipped here yet.'
-      )}
-    </p>
-  )}
+  {releases.length === 0 && <ComingSoon />}
 </Docs>
 
 <style>

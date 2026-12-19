@@ -7,6 +7,7 @@ role: 'Author'
 status: in-development
 version: '0.2.3'
 updated: 2026-12-17
+npm: [react-winkit]
 stack: [TypeScript, React, Radix Dialog, XState, Storybook]
 demo: https://ahntn.github.io/react-winkit/
 code: https://github.com/ahntn/react-winkit

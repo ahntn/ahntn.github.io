@@ -9,31 +9,9 @@ interface Props {
 const props = Astro.props;
 const { project } = props;
 const { data } = project;
-const isDev = import.meta.env.DEV;
 ---
 
 <article class="plate">
-  {data.diagram ? (
-    <figure class="figure">
-      <img
-        src={withBase(data.diagram)}
-        alt={data.diagramAlt ?? `${data.title} architecture`}
-        width="640"
-        height="360"
-        loading="lazy"
-      />
-      <figcaption>Fig. 1</figcaption>
-    </figure>
-  ) : (
-    isDev && (
-      <figure class="figure figure-empty">
-        <span class="todo-box" data-todo>
-          TODO: add `diagram` (Fig. 1)
-        </span>
-        <figcaption>Fig. 1</figcaption>
-      </figure>
-    )
-  )}
   <h3>
     <a href={withBase(`/projects/${project.id}`)}>{data.title}</a>
   </h3>

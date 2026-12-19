@@ -1,6 +1,7 @@
 ---
 import Docs from '../../layouts/Docs.astro';
 import Plate from '../../components/Plate.astro';
+import ComingSoon from '../../components/ComingSoon.astro';
 import { getProjects } from '../../lib/content';
 
 const projects = await getProjects();
@@ -22,13 +23,5 @@ const projects = await getProjects();
       <Plate project={project} />
     ))}
   </div>
-  {projects.length === 0 && (
-    <p class="prose" style="margin-top:2rem">
-      {import.meta.env.DEV ? (
-        <span class="todo-box">TODO: no published projects yet.</span>
-      ) : (
-        'Projects are coming soon.'
-      )}
-    </p>
-  )}
+  {projects.length === 0 && <ComingSoon />}
 </Docs>
