@@ -10,6 +10,8 @@ export async function GET(context: APIContext) {
     title: `${siteConfig.name} — Writing`,
     description: siteConfig.description,
     site: context.site ?? siteConfig.site,
+    // Match the site's canonical URLs; the helper adds a trailing slash by default.
+    trailingSlash: false,
     items: posts.map(function toItem(post) {
       return {
         title: post.data.title,
