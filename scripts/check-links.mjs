@@ -7,6 +7,8 @@ const DIST = 'dist';
 const base = siteConfig.base.replace(/\/$/, '');
 const siteOrigin = new URL(siteConfig.site).origin;
 const broken = [];
+// Other repos' GitHub Pages sites share this origin but are not part of this build.
+const SIBLING_SITES = ['/actiform/', '/react-winkit/'];
 
 function htmlFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -53,6 +55,9 @@ for (const file of htmlFiles(DIST)) {
     }
     if (url.origin !== siteOrigin) {
       continue; // external links are not checked
+    }
+    if (SIBLING_SITES.some((path) => url.pathname.startsWith(path))) {
+      continue;
     }
     if (!resolves(url.pathname)) {
       broken.push(`${file}: broken link ${raw}`);

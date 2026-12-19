@@ -1,6 +1,7 @@
 ---
 import Docs from '../../layouts/Docs.astro';
 import PostRow from '../../components/PostRow.astro';
+import ComingSoon from '../../components/ComingSoon.astro';
 import { getPosts } from '../../lib/content';
 import { getReadingTime } from '../../lib/reading-time';
 import { withBase } from '../../lib/url';
@@ -23,14 +24,6 @@ const times = await Promise.all(posts.map(getReadingTime));
     {posts.map((post, index) => (
       <PostRow post={post} readingTime={times[index]} />
     ))}
-    {posts.length === 0 && (
-      <p class="prose">
-        {import.meta.env.DEV ? (
-          <span class="todo-box">TODO: no published posts yet.</span>
-        ) : (
-          'Nothing published yet.'
-        )}
-      </p>
-    )}
+    {posts.length === 0 && <ComingSoon />}
   </div>
 </Docs>

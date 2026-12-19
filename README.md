@@ -5,19 +5,19 @@ Personal portfolio for Anh Nguyen. Static [Astro](https://astro.build) site, Typ
 ## Local development
 
 ```bash
-npm install
-npm run dev        # http://localhost:4321 (drafts and TODO boxes are visible)
+pnpm install
+pnpm run dev        # http://localhost:4321 (drafts and TODO boxes are visible)
 ```
 
 Restart the dev server if new Tailwind classes do not appear after adding new files.
 
 | Command                                      | What it does                                           |
 | -------------------------------------------- | ------------------------------------------------------ |
-| `npm run build`                              | Build, index search (Pagefind), then fail if any `TODO:` is left |
-| `npm run check:links`                        | Verifies internal links and assets in `dist/`          |
-| `npm run lint` / `npm run format:check`      | ESLint / Prettier                                      |
-| `npm run check`                              | Astro and TypeScript type check                        |
-| `npm test`                                   | Everything above, in CI order                          |
+| `pnpm run build`                              | Build, index search (Pagefind), then fail if any `TODO:` is left |
+| `pnpm run check:links`                        | Verifies internal links and assets in `dist/`          |
+| `pnpm run lint` / `pnpm run format:check`      | ESLint / Prettier                                      |
+| `pnpm run check`                              | Astro and TypeScript type check                        |
+| `pnpm test`                                   | Everything above, in CI order                          |
 
 ## Configuration
 
@@ -43,19 +43,19 @@ The file name is the URL slug. Reading time, RSS (`/rss.xml`), the social image 
 
 ## Adding a project
 
-Create `src/content/projects/my-project.md`. Frontmatter: `title`, `summary`, `stack`, `status` (`in-production`, `in-development`, `prototype`, `retired`), `version`, `updated`, `order`, `featured`, `draft`, and optionally `role`, `demo`, `code`, `diagram` + `diagramAlt` (Fig. 1, a file in `public/`), `image` + `imageAlt`, `video`. Leave `code` out for private repos; the layout handles it. The body uses the sections Overview, Problem, Architecture, Stack, Key decisions, What I learned. Set `draft: false` to publish. A published project missing `status`, `version`, `updated` or `stack` shows a TODO and fails the build.
+Create `src/content/projects/my-project.md`. Frontmatter: `title`, `summary`, `stack`, `npm` (published package names), `status` (`in-production`, `in-development`, `prototype`, `retired`), `version`, `updated`, `order`, `featured`, `draft`, and optionally `role`, `demo`, `code`, `image` + `imageAlt`, `video`. Leave `code` out for private repos; the layout handles it. The body uses the sections Overview, Problem, Architecture, Stack, Key decisions, What I learned. Set `draft: false` to publish. A published project missing `status`, `version`, `updated` or `stack` shows a TODO and fails the build.
 
-## Adding a changelog entry
+## Changelog
 
-Create `src/content/changelog/2026-02-01-short-title.md` with `title`, `date` and optionally `draft`. Entries are grouped by year, newest first.
+The changelog is generated from npm releases of the packages listed in a project's `npm` frontmatter field. There is nothing to write. The deploy workflow rebuilds daily to pick up new releases. GitHub pauses scheduled workflows in a public repo after 60 days without activity; re-enable it in the Actions tab.
 
 ## Search
 
-Search uses Pagefind. The index is built by `npm run build`, so search only works against a built site (`npm run build && npm run preview`), not in `npm run dev`.
+Search uses Pagefind. The index is built by `pnpm run build`, so search only works against a built site (`pnpm run build && pnpm run preview`), not in `pnpm run dev`.
 
 ## TODO placeholders
 
-Anything unknown is written as `TODO: ...`. It renders as a red dashed box in dev, and `npm run build` fails if one remains in published output (drafts are excluded). Find them with:
+Anything unknown is written as `TODO: ...`. It renders as a red dashed box in dev, and `pnpm run build` fails if one remains in published output (drafts are excluded). Find them with:
 
 ```bash
 grep -rn "TODO" src public site.config.ts
@@ -63,14 +63,27 @@ grep -rn "TODO" src public site.config.ts
 
 ## Resume
 
-Replace `public/resume.pdf` with the real file. The `/resume` page also has a printable HTML version (use the browser's print dialog).
+Replace `public/resume.pdf` with the real file. While it is the placeholder, production builds hide the download button.
 
 ## Email
 
 No email address is published, to avoid scrapers. To add one later, prefer an obfuscated link built by a small script rather than a plain `mailto:`.
 
+## Editing content on GitHub
+
+Edit or upload a file on github.com and commit to `main`. The deploy workflow publishes it.
+
+| To change | Edit |
+| --- | --- |
+| Work history, education, skills | `src/data/experience.ts`, `src/data/skills.ts` |
+| A project or post | A file in `src/content/` |
+| Headline, links | `site.config.ts` |
+| Resume PDF | Upload `public/resume.pdf` |
+
+If the build fails, the live site stays as it was; the Actions tab shows why.
+
 ## Deploy
 
 1. Create the repo `ahntn.github.io` on GitHub and push `main`.
 2. Repo Settings → Pages → Source: **GitHub Actions**.
-3. Every push to `main` runs `.github/workflows/deploy.yml` (lint, type check, build, link check, deploy). Pull requests run `ci.yml`.
+3. Every push to `main` runs `.github/workflows/deploy.yml` (type check, build, link check, deploy). Pull requests run `ci.yml`, which also lints and checks formatting.

@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild so new npm releases reach the changelog.
+  schedule:
+    - cron: '17 3 * * *'
 
 permissions:
   contents: read
@@ -19,16 +22,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run format:check
-      - run: npm run check
-      - run: npm run build
-      - run: npm run check:links
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Style checks run on pull requests (ci.yml) so they never block a content edit.
+      - run: pnpm run check
+      - run: pnpm run build
+      - run: pnpm run check:links
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

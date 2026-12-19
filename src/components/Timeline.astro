@@ -1,5 +1,11 @@
 ---
-import { experience } from '../data/experience';
+import { experience, type Experience } from '../data/experience';
+
+interface Props {
+  items?: Experience[];
+}
+const props = Astro.props;
+const { items = experience } = props;
 
 function isTodo(value: string) {
   return value.startsWith('TODO:');
@@ -7,7 +13,7 @@ function isTodo(value: string) {
 ---
 
 <ol class="timeline">
-  {experience.map(function renderItem(item) {
+  {items.map(function renderItem(item) {
     return (
       <li>
         <h3>
@@ -16,7 +22,7 @@ function isTodo(value: string) {
               {item.org}
             </span>
           ) : item.url ? (
-            <a href={item.url} rel="noopener">
+            <a href={item.url} target="_blank" rel="noopener">
               {item.org}
             </a>
           ) : (
@@ -40,7 +46,7 @@ function isTodo(value: string) {
             item.period
           )}
         </p>
-        <p>{item.summary}</p>
+        {item.summary && <p>{item.summary}</p>}
         {item.bullets.length > 0 && (
           <ul>
             {item.bullets.map((bullet) => (
@@ -76,6 +82,7 @@ function isTodo(value: string) {
   }
   .timeline ul {
     margin: 0.5rem 0 0;
+    list-style: disc;
     padding-left: 1.3rem;
     color: var(--muted);
   }

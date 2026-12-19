@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import Docs from '../layouts/Docs.astro';
 import Timeline from '../components/Timeline.astro';
 import SkillsTable from '../components/SkillsTable.astro';
+import { education } from '../data/experience';
 import { siteConfig } from '../../site.config';
 import { withBase } from '../lib/url';
 
@@ -11,26 +12,26 @@ const pdfIsPlaceholder = readFileSync('public/resume.pdf').includes('PLACEHOLDER
 const headings = [
   { slug: 'skills', text: 'Skills' },
   { slug: 'experience', text: 'Experience' },
+  { slug: 'education', text: 'Education' },
 ];
 ---
 
 <Docs
   title="Resume"
-  description="Resume of Anh Nguyen, senior full-stack engineer: PDF download and a printable version."
+  description="Resume of Anh Nguyen, full-stack AI engineer: experience, skills and education."
   path="/resume"
   crumbs={[{ label: 'Home', href: '/' }, { label: 'Resume' }]}
   headings={headings}
 >
   <h1>Resume</h1>
   <p class="no-print" style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem">
-    <a class="btn" href={withBase(siteConfig.resumePdf)} download>
-      Download PDF
-    </a>
-    <button type="button" id="print-btn" class="btn btn-quiet">
-      Print this page
-    </button>
+    {!pdfIsPlaceholder && (
+      <a class="btn" href={withBase(siteConfig.resumePdf)} download>
+        Download PDF
+      </a>
+    )}
   </p>
-  {pdfIsPlaceholder && (
+  {pdfIsPlaceholder && import.meta.env.DEV && (
     <p class="todo-box no-print" style="margin-top:1rem">
       TODO: replace public/resume.pdf with your real resume.
     </p>
@@ -40,15 +41,15 @@ const headings = [
     <p class="lede" style="max-width:40ch">
       {siteConfig.jobTitle}
     </p>
-    <p class="prose">{siteConfig.location} · Canadian citizen</p>
+    <p class="prose">Canadian &amp; Vietnamese citizen</p>
     <ul class="inline-list">
       <li>
-        <a href={siteConfig.links.linkedin} rel="me noopener">
+        <a href={siteConfig.links.linkedin} target="_blank" rel="me noopener">
           LinkedIn
         </a>
       </li>
       <li>
-        <a href={siteConfig.links.github} rel="me noopener">
+        <a href={siteConfig.links.github} target="_blank" rel="me noopener">
           GitHub
         </a>
       </li>
@@ -64,9 +65,6 @@ const headings = [
   <h2 id="experience">Experience</h2>
   <Timeline />
 
-  <script>
-    document.getElementById('print-btn')?.addEventListener('click', function onClick() {
-      window.print();
-    });
-  </script>
+  <h2 id="education">Education</h2>
+  <Timeline items={education} />
 </Docs>

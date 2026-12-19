@@ -17,12 +17,11 @@ const projects = defineCollection({
     version: z.string().optional(),
     updated: z.coerce.date().optional(),
     stack: z.array(z.string()).default([]),
+    // Published npm package names. Their releases fill the changelog.
+    npm: z.array(z.string()).default([]),
     demo: z.url().optional(),
     // Optional. Private repos (e.g. Gambasoft apps) leave this empty.
     code: z.url().optional(),
-    // Optional architecture diagram shown as Fig. 1: path under /public, plus alt text.
-    diagram: z.string().optional(),
-    diagramAlt: z.string().optional(),
     // Optional screenshot: path under /public, plus alt text.
     image: z.string().optional(),
     imageAlt: z.string().optional(),
@@ -43,13 +42,4 @@ const writing = defineCollection({
   }),
 });
 
-const changelog = defineCollection({
-  loader: glob({ base: './src/content/changelog', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    draft: z.boolean().default(false),
-  }),
-});
-
-export const collections = { projects, writing, changelog };
+export const collections = { projects, writing };

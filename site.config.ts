@@ -11,19 +11,18 @@ export const siteConfig = {
 
   // Identity
   name: 'Anh Nguyen',
-  title: 'Anh Nguyen — Full-stack engineer',
+  title: 'Anh Nguyen — Full-Stack AI Engineer',
   description:
-    'Full-stack engineer. React and TypeScript first, now deepening Node.js and Python back ends.',
+    'Full-stack AI engineer building web products since 2015. React and TypeScript first, with Node.js and Python.',
   positioning:
-    'Full-stack engineer. React and TypeScript first, now deepening Node.js and Python back ends.',
-  jobTitle: 'Senior Full-Stack Engineer',
-  location: 'Alberta, Canada',
+    'Full-stack AI engineer building web products since 2015. React and TypeScript first, with Node.js and Python.',
+  jobTitle: 'Full-Stack AI Engineer',
   openToWork: 'Open to full-time remote roles.',
 
   // Links (email is intentionally not public; see README)
   links: {
     github: 'https://github.com/ahntn',
-    linkedin: 'https://www.linkedin.com/in/anguyen118/',
+    linkedin: 'https://www.linkedin.com/in/ahntn',
     gambasoft: 'https://gambasoft.com',
   },
 

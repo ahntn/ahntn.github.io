@@ -2,6 +2,7 @@
 import Docs from '../layouts/Docs.astro';
 import Plate from '../components/Plate.astro';
 import PostRow from '../components/PostRow.astro';
+import ComingSoon from '../components/ComingSoon.astro';
 import { siteConfig } from '../../site.config';
 import { getPosts, getProjects } from '../lib/content';
 import { getReadingTime } from '../lib/reading-time';
@@ -10,7 +11,6 @@ import { absolute, withBase } from '../lib/url';
 const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
 const posts = (await getPosts()).slice(0, 2);
 const postTimes = await Promise.all(posts.map(getReadingTime));
-const isDev = import.meta.env.DEV;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -19,8 +19,10 @@ const jsonLd = {
   jobTitle: siteConfig.jobTitle,
   description: siteConfig.positioning,
   url: absolute('/'),
-  address: { '@type': 'PostalAddress', addressRegion: 'Alberta', addressCountry: 'CA' },
-  nationality: { '@type': 'Country', name: 'Canada' },
+  nationality: [
+    { '@type': 'Country', name: 'Canada' },
+    { '@type': 'Country', name: 'Vietnam' },
+  ],
   worksFor: {
     '@type': 'Organization',
     name: 'Gambasoft',
@@ -34,9 +36,9 @@ const jsonLd = {
   <div class="masthead">
     <div>
       <h1>{siteConfig.name}</h1>
-      <p>{siteConfig.jobTitle}, 8+ years</p>
+      <p>{siteConfig.jobTitle}</p>
     </div>
-    <a class="btn" href={siteConfig.links.linkedin} rel="noopener">
+    <a class="btn" href={siteConfig.links.linkedin} target="_blank" rel="noopener">
       Contact on LinkedIn
     </a>
   </div>
@@ -51,12 +53,8 @@ const jsonLd = {
             <td>{siteConfig.openToWork}</td>
           </tr>
           <tr>
-            <th scope="row">Location</th>
-            <td>{siteConfig.location}</td>
-          </tr>
-          <tr>
             <th scope="row">Citizenship</th>
-            <td>Canadian citizen</td>
+            <td>Canadian &amp; Vietnamese citizen</td>
           </tr>
           <tr>
             <th scope="row">Resume</th>
@@ -73,14 +71,10 @@ const jsonLd = {
         <h2 id="summary">Summary</h2>
         <p class="lede">{siteConfig.positioning}</p>
         <ul class="highlights">
-          <li>Led a form-system rebuild with XState: 30% faster rendering.</li>
+          <li>Made form rendering 30% faster by leading a rebuild with XState.</li>
+          <li>Built AI services that extract structured data from PDF and Word files.</li>
           <li>
-            Built document-processing services, real-time updates with SignalR, and an AWS
-            and Docker deployment flow.
-          </li>
-          <li>
-            Built a Next.js, GraphQL and XState wallet platform for the FLOW network at
-            Dapper Labs.
+            Built a crypto wallet account platform for the FLOW network at Dapper Labs.
           </li>
         </ul>
       </section>
@@ -99,28 +93,24 @@ const jsonLd = {
         </section>
       )}
 
-      {(posts.length > 0 || isDev) && (
-        <section aria-labelledby="writing">
-          <h2 id="writing">Latest writing</h2>
-          {posts.map((post, index) => (
-            <PostRow post={post} readingTime={postTimes[index]} />
-          ))}
-          {posts.length === 0 && (
-            <p class="todo-box">
-              TODO: publish a first post (hidden in production while empty).
-            </p>
-          )}
+      <section aria-labelledby="writing">
+        <h2 id="writing">Latest writing</h2>
+        {posts.map((post, index) => (
+          <PostRow post={post} readingTime={postTimes[index]} />
+        ))}
+        {posts.length === 0 && <ComingSoon />}
+        {posts.length > 0 && (
           <p class="more">
             <a href={withBase('/writing')}>All writing</a>
           </p>
-        </section>
-      )}
+        )}
+      </section>
 
       <section aria-labelledby="contact">
         <h2 id="contact">Contact</h2>
         <p class="prose">
           The best way to reach me is LinkedIn. I'm also the founder of{' '}
-          <a href={siteConfig.links.gambasoft} rel="noopener">
+          <a href={siteConfig.links.gambasoft} target="_blank" rel="noopener">
             Gambasoft
           </a>
           {
@@ -128,7 +118,12 @@ const jsonLd = {
           }
         </p>
         <p class="actions" style="margin-top:1rem">
-          <a class="btn btn-quiet" href={siteConfig.links.linkedin} rel="noopener">
+          <a
+            class="btn btn-quiet"
+            href={siteConfig.links.linkedin}
+            target="_blank"
+            rel="noopener"
+          >
             Message me on LinkedIn
           </a>
         </p>

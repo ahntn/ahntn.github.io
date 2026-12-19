@@ -139,7 +139,12 @@ function isActive(href: string) {
           <Search />
           <ThemeToggle />
           {!isHome && (
-            <a class="btn no-print" href={siteConfig.links.linkedin} rel="noopener">
+            <a
+              class="btn no-print"
+              href={siteConfig.links.linkedin}
+              target="_blank"
+              rel="noopener"
+            >
               Contact on LinkedIn
             </a>
           )}
@@ -183,7 +188,7 @@ function isActive(href: string) {
         <footer class="site-foot" data-pagefind-ignore>
           <ContactLinks />
           <p>
-            {siteConfig.name} · {siteConfig.location} ·
+            {siteConfig.name} ·
             <a href={withBase('/rss.xml')} style="padding-inline:0.5rem">
               RSS
             </a>

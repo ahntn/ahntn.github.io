@@ -4,7 +4,6 @@ export interface SkillGroup {
   skills: string[];
 }
 
-// Grouping is a proposal; confirm or adjust.
 export const skillGroups: SkillGroup[] = [
   {
     depth: 'Deep',
@@ -14,11 +13,23 @@ export const skillGroups: SkillGroup[] = [
   {
     depth: 'Working',
     blurb: 'Used in production, comfortable owning.',
-    skills: ['Next.js', 'GraphQL', 'AWS', 'Docker', 'SignalR', 'Nx'],
+    skills: [
+      'Next.js',
+      'Redux',
+      'GraphQL',
+      'Node.js',
+      'REST APIs',
+      'OpenAI API',
+      'MySQL',
+      'AWS',
+      'Docker',
+      'SignalR',
+      'Nx',
+    ],
   },
   {
     depth: 'Learning',
-    blurb: 'Actively deepening, mostly on the back end.',
-    skills: ['Node.js', 'Python'],
+    blurb: 'Actively deepening, mostly in Python and AI.',
+    skills: ['Python', 'FastAPI', 'MCP servers', 'Local LLMs', 'LLM evals'],
   },
 ];

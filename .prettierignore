@@ -6,3 +6,4 @@ package-lock.json
 *.mdx
 .claude
 .impeccable
+pnpm-lock.yaml

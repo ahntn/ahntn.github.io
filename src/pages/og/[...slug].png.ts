@@ -64,7 +64,7 @@ export const GET: APIRoute = async function get(context) {
           type: 'div',
           props: {
             style: { fontFamily: 'Source Sans 3', fontSize: 28, color: '#00604f' },
-            children: isDefault ? siteConfig.location : siteConfig.name,
+            children: isDefault ? siteConfig.jobTitle : siteConfig.name,
           },
         },
         {
