@@ -19,7 +19,6 @@ const jsonLd = {
   jobTitle: siteConfig.jobTitle,
   description: siteConfig.positioning,
   url: absolute('/'),
-  address: { '@type': 'PostalAddress', addressRegion: 'Alberta', addressCountry: 'CA' },
   nationality: { '@type': 'Country', name: 'Canada' },
   worksFor: {
     '@type': 'Organization',
@@ -34,7 +33,7 @@ const jsonLd = {
   <div class="masthead">
     <div>
       <h1>{siteConfig.name}</h1>
-      <p>{siteConfig.jobTitle}, 8+ years</p>
+      <p>{siteConfig.jobTitle}, building since 2015</p>
     </div>
     <a class="btn" href={siteConfig.links.linkedin} rel="noopener">
       Contact on LinkedIn
@@ -49,10 +48,6 @@ const jsonLd = {
           <tr>
             <th scope="row">Availability</th>
             <td>{siteConfig.openToWork}</td>
-          </tr>
-          <tr>
-            <th scope="row">Location</th>
-            <td>{siteConfig.location}</td>
           </tr>
           <tr>
             <th scope="row">Citizenship</th>
