@@ -1,6 +1,6 @@
 # ahntn.github.io
 
-Personal portfolio for Anh Nguyen. Astro (static) + Tailwind CSS, deployed to GitHub Pages. See `README.md` for content workflows (posts, projects, changelog) and `DESIGN.md` / `PRODUCT.md` for design and product direction.
+Personal portfolio for Anh Tuan Nguyen. Astro (static) + Tailwind CSS, deployed to GitHub Pages. See `README.md` for content workflows (posts, projects, changelog) and `DESIGN.md` / `PRODUCT.md` for design and product direction.
 
 ## Local context
 

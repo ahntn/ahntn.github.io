@@ -5,6 +5,7 @@ import sans600 from '@fontsource/source-sans-3/files/source-sans-3-latin-600-nor
 import sans800 from '@fontsource/source-sans-3/files/source-sans-3-latin-800-normal.woff2?url';
 import { siteConfig } from '../../site.config';
 import { absolute, withBase } from '../lib/url';
+import Logo from '../components/Logo.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import Search from '../components/Search.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -129,13 +130,14 @@ function isActive(href: string) {
     <header class="site-head" data-pagefind-ignore>
       <div class="wrap">
         <div class="head-row">
-          {isHome ? (
-            <span class="spacer" />
-          ) : (
-            <a href={withBase('/')} class="brand">
-              {siteConfig.name}
-            </a>
-          )}
+          <a
+            href={withBase('/')}
+            class="brand"
+            aria-label={isHome ? `${siteConfig.name}, home` : undefined}
+          >
+            <Logo />
+            {!isHome && siteConfig.name}
+          </a>
           <Search />
           <ThemeToggle />
           {!isHome && (

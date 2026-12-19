@@ -127,14 +127,15 @@ table,
   padding-top: 1rem;
 }
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
   margin-right: auto;
   font-size: 1.375rem;
   font-weight: 800;
   color: var(--ink);
   text-decoration: none;
-}
-.spacer {
-  margin-right: auto;
 }
 .site-nav ul {
   display: flex;
@@ -705,15 +706,12 @@ p.todo-box {
   .site-nav ul {
     gap: 0 1.25rem;
   }
-  .spacer {
-    display: none;
-  }
   .head-row .btn {
     order: 1;
   }
   .search {
     order: 2;
-    flex: 1 1 70%;
+    flex: 1 1 60%;
     width: auto;
   }
   .head-row .icon-btn {

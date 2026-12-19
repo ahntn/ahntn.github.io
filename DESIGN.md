@@ -1,5 +1,5 @@
 ---
-name: Anh Nguyen, Data Sheet
+name: Anh Tuan Nguyen, Data Sheet
 description: Plain white or neutral near-black, black ink, one teal, heavy section rules and striped spec tables.
 colors:
   paper: "#ffffff"
@@ -80,7 +80,7 @@ spacing:
   xl: "3rem"
 ---
 
-# Design System: Anh Nguyen, Data Sheet
+# Design System: Anh Tuan Nguyen, Data Sheet
 
 ## Overview
 
@@ -107,6 +107,13 @@ underline on the current page), 76rem max width. The Overview has a name masthea
 a 10px ink rule, then Summary and projects beside an "At a glance" table. Other pages use a
 reading column (68ch) with a right "On this page" list. Below 62rem the columns stack, with
 "At a glance" first.
+
+## Logo
+
+A square tile holding a lowercase "an" built from two solid curved shapes: ink tile, paper
+letters, inverted in dark. It sits in the header (`src/components/Logo.astro`) and is the
+favicon (`public/favicon.svg`). The curves belong to the mark only; the rest of the site stays
+square.
 
 ## Elevation, shapes, components
 
