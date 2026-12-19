@@ -86,4 +86,12 @@ If the build fails, the live site stays as it was; the Actions tab shows why.
 
 1. Create the repo `ahntn.github.io` on GitHub and push `main`.
 2. Repo Settings → Pages → Source: **GitHub Actions**.
-3. Every push to `main` runs `.github/workflows/deploy.yml` (type check, build, link check, deploy). Pull requests run `ci.yml`, which also lints and checks formatting.
+3. Every push to `main` runs `.github/workflows/deploy.yml` (type check, build, link check, deploy). `ci.yml`, which also lints and checks formatting, runs on pull requests into `main` and pushes to `release/**`.
+
+### Branches
+
+`main` ← `dev` ← work branches.
+
+1. Branch from `dev` and merge back without waiting for CI. The `pre-push` hook runs `pnpm run check:fast` (lint, format, type check); `pnpm install` turns it on.
+2. To release, open a pull request from `dev` to `main`. CI runs the full checks, and merging deploys.
+3. After editing on `main` directly (see above), merge `main` back into `dev`.

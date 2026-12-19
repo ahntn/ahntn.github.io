@@ -12,6 +12,8 @@
     "build": "astro build && pagefind --site dist && node scripts/add-slash-pages.mjs && node scripts/check-todos.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "check:fast": "pnpm run lint && pnpm run format:check && pnpm run check",
+    "prepare": "git config core.hooksPath .githooks || true",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
