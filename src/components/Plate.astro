@@ -5,10 +5,9 @@ import ProjectKey from './ProjectKey.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
-  number: number;
 }
 const props = Astro.props;
-const { project, number } = props;
+const { project } = props;
 const { data } = project;
 const isDev = import.meta.env.DEV;
 ---
@@ -37,7 +36,6 @@ const isDev = import.meta.env.DEV;
   )}
   <h3>
     <a href={withBase(`/projects/${project.id}`)}>{data.title}</a>
-    <span class="plate-no">No. {number}</span>
   </h3>
   <p>{data.summary}</p>
   <ProjectKey project={project} />

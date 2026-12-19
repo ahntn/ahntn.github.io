@@ -2,7 +2,6 @@
 import Docs from '../layouts/Docs.astro';
 import Plate from '../components/Plate.astro';
 import PostRow from '../components/PostRow.astro';
-import Callout from '../components/Callout.astro';
 import { siteConfig } from '../../site.config';
 import { getPosts, getProjects } from '../lib/content';
 import { getReadingTime } from '../lib/reading-time';
@@ -12,12 +11,6 @@ const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3
 const posts = (await getPosts()).slice(0, 2);
 const postTimes = await Promise.all(posts.map(getReadingTime));
 const isDev = import.meta.env.DEV;
-
-const headings = [
-  ...(projects.length > 0 ? [{ slug: 'projects', text: 'Projects' }] : []),
-  ...(posts.length > 0 || isDev ? [{ slug: 'writing', text: 'Latest writing' }] : []),
-  { slug: 'contact', text: 'Contact' },
-];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -37,76 +30,109 @@ const jsonLd = {
 };
 ---
 
-<Docs
-  path="/"
-  crumbs={[{ label: 'Guide' }, { label: 'Overview' }]}
-  headings={headings}
-  jsonLd={jsonLd}
->
-  <h1 style="font-size:clamp(2.75rem,8vw,4.75rem);margin-top:1.25rem">
-    {siteConfig.name}
-  </h1>
-  <p class="lede">{siteConfig.positioning}</p>
-  <div style="margin-top:1.5rem">
-    <Callout title={siteConfig.openToWork}>
-      <div class="actions">
-        <a class="btn" href={siteConfig.links.linkedin} rel="noopener">
-          Contact on LinkedIn →
-        </a>
-        <a class="btn btn-quiet" href={withBase('/resume')}>
-          Resume
-        </a>
-      </div>
-    </Callout>
+<Docs path="/" jsonLd={jsonLd}>
+  <div class="masthead">
+    <div>
+      <h1>{siteConfig.name}</h1>
+      <p>{siteConfig.jobTitle}, 8+ years</p>
+    </div>
+    <a class="btn" href={siteConfig.links.linkedin} rel="noopener">
+      Contact on LinkedIn
+    </a>
   </div>
 
-  {projects.length > 0 && (
-    <section aria-labelledby="projects">
-      <h2 id="projects">Projects</h2>
-      <div class="plates">
-        {projects.map((project, index) => (
-          <Plate project={project} number={index + 1} />
-        ))}
-      </div>
-      <p class="more">
-        <a href={withBase('/projects')}>All projects</a>
-      </p>
+  <div class="sheet">
+    <section class="sheet-glance" aria-labelledby="glance">
+      <h2 id="glance">At a glance</h2>
+      <table class="spec">
+        <tbody>
+          <tr>
+            <th scope="row">Availability</th>
+            <td>{siteConfig.openToWork}</td>
+          </tr>
+          <tr>
+            <th scope="row">Location</th>
+            <td>{siteConfig.location}</td>
+          </tr>
+          <tr>
+            <th scope="row">Citizenship</th>
+            <td>Canadian citizen</td>
+          </tr>
+          <tr>
+            <th scope="row">Resume</th>
+            <td>
+              <a href={withBase('/resume')}>View or download</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </section>
-  )}
 
-  {(posts.length > 0 || isDev) && (
-    <section aria-labelledby="writing">
-      <h2 id="writing">Latest writing</h2>
-      {posts.map((post, index) => (
-        <PostRow post={post} readingTime={postTimes[index]} />
-      ))}
-      {posts.length === 0 && (
-        <p class="todo-box">
-          TODO: publish a first post (hidden in production while empty).
-        </p>
+    <div class="sheet-main">
+      <section aria-labelledby="summary">
+        <h2 id="summary">Summary</h2>
+        <p class="lede">{siteConfig.positioning}</p>
+        <ul class="highlights">
+          <li>Led a form-system rebuild with XState: 30% faster rendering.</li>
+          <li>
+            Built document-processing services, real-time updates with SignalR, and an AWS
+            and Docker deployment flow.
+          </li>
+          <li>
+            Built a Next.js, GraphQL and XState wallet platform for the FLOW network at
+            Dapper Labs.
+          </li>
+        </ul>
+      </section>
+
+      {projects.length > 0 && (
+        <section aria-labelledby="projects">
+          <h2 id="projects">Projects</h2>
+          <div class="plates">
+            {projects.map((project) => (
+              <Plate project={project} />
+            ))}
+          </div>
+          <p class="more">
+            <a href={withBase('/projects')}>All projects</a>
+          </p>
+        </section>
       )}
-      <p class="more">
-        <a href={withBase('/writing')}>All writing</a>
-      </p>
-    </section>
-  )}
 
-  <section aria-labelledby="contact">
-    <h2 id="contact">Contact</h2>
-    <p class="prose">
-      The best way to reach me is LinkedIn. I'm also the founder of{' '}
-      <a href={siteConfig.links.gambasoft} rel="noopener">
-        Gambasoft
-      </a>
-      {', where I build our own products and take on client work in web, cloud and AI.'}
-    </p>
-    <div class="actions" style="margin-top:1rem">
-      <a class="btn" href={siteConfig.links.linkedin} rel="noopener">
-        Contact on LinkedIn →
-      </a>
-      <a class="btn btn-quiet" href={withBase('/resume')}>
-        Resume
-      </a>
+      {(posts.length > 0 || isDev) && (
+        <section aria-labelledby="writing">
+          <h2 id="writing">Latest writing</h2>
+          {posts.map((post, index) => (
+            <PostRow post={post} readingTime={postTimes[index]} />
+          ))}
+          {posts.length === 0 && (
+            <p class="todo-box">
+              TODO: publish a first post (hidden in production while empty).
+            </p>
+          )}
+          <p class="more">
+            <a href={withBase('/writing')}>All writing</a>
+          </p>
+        </section>
+      )}
+
+      <section aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
+        <p class="prose">
+          The best way to reach me is LinkedIn. I'm also the founder of{' '}
+          <a href={siteConfig.links.gambasoft} rel="noopener">
+            Gambasoft
+          </a>
+          {
+            ', where I build our own products and take on client work in web, cloud and AI.'
+          }
+        </p>
+        <p class="actions" style="margin-top:1rem">
+          <a class="btn btn-quiet" href={siteConfig.links.linkedin} rel="noopener">
+            Message me on LinkedIn
+          </a>
+        </p>
+      </section>
     </div>
-  </section>
+  </div>
 </Docs>

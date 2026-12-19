@@ -5,11 +5,11 @@ import sharp from 'sharp';
 import { siteConfig } from '../../../site.config';
 import { getPosts, getProjects } from '../../lib/content';
 
-const inter = readFileSync(
-  'node_modules/@fontsource/spectral/files/spectral-latin-400-normal.woff',
+const regular = readFileSync(
+  'node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff',
 );
-const serif = readFileSync(
-  'node_modules/@fontsource/spectral/files/spectral-latin-800-normal.woff',
+const bold = readFileSync(
+  'node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-800-normal.woff',
 );
 
 interface Card {
@@ -55,14 +55,15 @@ export const GET: APIRoute = async function get(context) {
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: '72px',
-        background: '#17483a',
-        color: '#eef0e9',
+        background: '#ffffff',
+        color: '#111416',
+        borderTop: '24px solid #111416',
       },
       children: [
         {
           type: 'div',
           props: {
-            style: { fontFamily: 'Spectral', fontSize: 28, color: '#ff7a52' },
+            style: { fontFamily: 'Source Sans 3', fontSize: 28, color: '#00604f' },
             children: isDefault ? siteConfig.location : siteConfig.name,
           },
         },
@@ -75,7 +76,7 @@ export const GET: APIRoute = async function get(context) {
                 type: 'div',
                 props: {
                   style: {
-                    fontFamily: 'Spectral',
+                    fontFamily: 'Source Sans 3',
                     fontWeight: 800,
                     fontSize: isDefault ? 110 : 80,
                     lineHeight: 1.05,
@@ -87,9 +88,9 @@ export const GET: APIRoute = async function get(context) {
                 type: 'div',
                 props: {
                   style: {
-                    fontFamily: 'Spectral',
+                    fontFamily: 'Source Sans 3',
                     fontSize: 34,
-                    color: '#a9cbbb',
+                    color: '#474e54',
                     lineHeight: 1.35,
                   },
                   children:
@@ -102,7 +103,7 @@ export const GET: APIRoute = async function get(context) {
         {
           type: 'div',
           props: {
-            style: { fontFamily: 'Spectral', fontSize: 26, color: '#a9cbbb' },
+            style: { fontFamily: 'Source Sans 3', fontSize: 26, color: '#474e54' },
             children: new URL(siteConfig.site).host,
           },
         },
@@ -114,8 +115,8 @@ export const GET: APIRoute = async function get(context) {
     width: 1200,
     height: 630,
     fonts: [
-      { name: 'Spectral', data: inter, weight: 400, style: 'normal' },
-      { name: 'Spectral', data: serif, weight: 800, style: 'normal' },
+      { name: 'Source Sans 3', data: regular, weight: 400, style: 'normal' },
+      { name: 'Source Sans 3', data: bold, weight: 800, style: 'normal' },
     ],
   });
   const png = await sharp(Buffer.from(svg)).png().toBuffer();

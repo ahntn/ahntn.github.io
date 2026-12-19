@@ -10,17 +10,16 @@ const projects = await getProjects();
   title="Projects"
   description="Projects by Anh Nguyen, each written up as an architecture page: problem, architecture, stack, key decisions and what I learned."
   path="/projects"
-  crumbs={[{ label: 'Guide', href: '/' }, { label: 'Projects' }]}
+  crumbs={[{ label: 'Home', href: '/' }, { label: 'Projects' }]}
 >
   <h1>Projects</h1>
   <p class="prose">
-    Each app is a plate in this guide, written up as an architecture page. Code for my
-    Gambasoft apps is private, so a project may have a demo and a write-up but no
-    repository.
+    Each app is written up as an architecture page. Code for my Gambasoft apps is private,
+    so a project may have a demo and a write-up but no repository.
   </p>
   <div class="plates" style="margin-top:2rem">
-    {projects.map((project, index) => (
-      <Plate project={project} number={index + 1} />
+    {projects.map((project) => (
+      <Plate project={project} />
     ))}
   </div>
   {projects.length === 0 && (
