@@ -1,6 +1,6 @@
 # ahntn.github.io
 
-Personal portfolio for Anh Tuan Nguyen. Static [Astro](https://astro.build) site, TypeScript strict, Tailwind CSS, deployed to GitHub Pages.
+Personal portfolio for Anh Tuan (Nathan) Nguyen. Static [Astro](https://astro.build) site, TypeScript strict, Tailwind CSS, deployed to GitHub Pages.
 
 ## Local development
 

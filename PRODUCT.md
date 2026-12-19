@@ -44,7 +44,7 @@ The portfolio is presented as software documentation: each app is a service with
 - Voice: plain, precise, a little dry. No hype, no buzzwords.
 - Concept: a software documentation site, technology-flavoured but readable in two seconds.
 - Anti-references: generic SaaS landing templates, purple gradients, glassmorphism, stock hero illustrations, and a copy of any existing portfolio.
-- Name: Anh Tuan Nguyen. Positioning line: "Full-stack AI engineer building web products since 2015. React and TypeScript first, with Node.js and Python."
+- Name: Anh Tuan (Nathan) Nguyen. Positioning line: "Full-stack AI engineer building web products since 2015. React and TypeScript first, with Node.js and Python."
 - Hiring line: "Open to full-time remote roles."
 
 ## Evidence on Hand
