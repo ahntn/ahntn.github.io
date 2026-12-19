@@ -30,9 +30,6 @@ const headings = [
         Download PDF
       </a>
     )}
-    <button type="button" id="print-btn" class="btn btn-quiet">
-      Print this page
-    </button>
   </p>
   {pdfIsPlaceholder && import.meta.env.DEV && (
     <p class="todo-box no-print" style="margin-top:1rem">
@@ -44,7 +41,7 @@ const headings = [
     <p class="lede" style="max-width:40ch">
       {siteConfig.jobTitle}
     </p>
-    <p class="prose">Canadian citizen</p>
+    <p class="prose">Canadian &amp; Vietnamese citizen</p>
     <ul class="inline-list">
       <li>
         <a href={siteConfig.links.linkedin} target="_blank" rel="me noopener">
@@ -70,10 +67,4 @@ const headings = [
 
   <h2 id="education">Education</h2>
   <Timeline items={education} />
-
-  <script>
-    document.getElementById('print-btn')?.addEventListener('click', function onClick() {
-      window.print();
-    });
-  </script>
 </Docs>

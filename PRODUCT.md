@@ -26,12 +26,12 @@ The portfolio is presented as software documentation: each app is a service with
 
 - Static site on GitHub Pages (`ahntn.github.io`), Astro, content in Markdown and MDX collections.
 - Gambasoft app code is private. Project pages show architecture, demos and write-ups, never code. A per-project "Code" field is optional and must disappear cleanly when empty.
-- No location is shown. Canadian citizen.
+- No location is shown. Canadian & Vietnamese citizen.
 - The existing site (first version, same content model) is the incumbent implementation; this request redesigns its look into a docs-style layout.
 
 ## Capabilities and Constraints
 
-- Pages: Overview, Projects (list and detail), Writing (list, posts, RSS), Changelog (generated from npm releases), About, Resume (PDF link plus printable HTML), Contact (footer and Overview).
+- Pages: Overview, Projects (list and detail), Writing (list, posts, RSS), Changelog (generated from npm releases), About, Resume (PDF download plus HTML), Contact (footer and Overview).
 - Static output only. No backend, trackers or cookie banner. Static search with Pagefind.
 - Contact is social links only: GitHub, LinkedIn, Gambasoft. No email address is published, no contact form. The primary contact button goes to LinkedIn. (Confirmed by Anh.)
 - Project "Code" link: optional per project, hidden when empty. (Confirmed by Anh.)

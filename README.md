@@ -63,7 +63,7 @@ grep -rn "TODO" src public site.config.ts
 
 ## Resume
 
-Replace `public/resume.pdf` with the real file. While it is the placeholder, production builds hide the download button. The `/resume` page also has a printable HTML version (use the browser's print dialog).
+Replace `public/resume.pdf` with the real file. While it is the placeholder, production builds hide the download button.
 
 ## Email
 

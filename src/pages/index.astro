@@ -19,7 +19,10 @@ const jsonLd = {
   jobTitle: siteConfig.jobTitle,
   description: siteConfig.positioning,
   url: absolute('/'),
-  nationality: { '@type': 'Country', name: 'Canada' },
+  nationality: [
+    { '@type': 'Country', name: 'Canada' },
+    { '@type': 'Country', name: 'Vietnam' },
+  ],
   worksFor: {
     '@type': 'Organization',
     name: 'Gambasoft',
@@ -51,12 +54,12 @@ const jsonLd = {
           </tr>
           <tr>
             <th scope="row">Citizenship</th>
-            <td>Canadian citizen</td>
+            <td>Canadian &amp; Vietnamese citizen</td>
           </tr>
           <tr>
             <th scope="row">Resume</th>
             <td>
-              <a href={withBase('/resume')}>View or print</a>
+              <a href={withBase('/resume')}>View or download</a>
             </td>
           </tr>
         </tbody>
