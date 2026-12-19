@@ -69,8 +69,21 @@ Replace `public/resume.pdf` with the real file. While it is the placeholder, pro
 
 No email address is published, to avoid scrapers. To add one later, prefer an obfuscated link built by a small script rather than a plain `mailto:`.
 
+## Editing content on GitHub
+
+Edit or upload a file on github.com and commit to `main`. The deploy workflow publishes it.
+
+| To change | Edit |
+| --- | --- |
+| Work history, education, skills | `src/data/experience.ts`, `src/data/skills.ts` |
+| A project, post or changelog entry | A file in `src/content/` |
+| Headline, links | `site.config.ts` |
+| Resume PDF | Upload `public/resume.pdf` |
+
+If the build fails, the live site stays as it was; the Actions tab shows why.
+
 ## Deploy
 
 1. Create the repo `ahntn.github.io` on GitHub and push `main`.
 2. Repo Settings → Pages → Source: **GitHub Actions**.
-3. Every push to `main` runs `.github/workflows/deploy.yml` (lint, type check, build, link check, deploy). Pull requests run `ci.yml`.
+3. Every push to `main` runs `.github/workflows/deploy.yml` (type check, build, link check, deploy). Pull requests run `ci.yml`, which also lints and checks formatting.
