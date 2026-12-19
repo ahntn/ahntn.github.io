@@ -436,8 +436,9 @@ h1 {
   position: absolute;
   inset: 0;
 }
-.plate:hover {
-  background: var(--stripe);
+.plate:hover h3 a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
 }
 .plate p {
   max-width: var(--measure);
@@ -455,9 +456,6 @@ h1 {
 }
 .key > div:nth-child(odd) {
   background: var(--stripe);
-}
-.plate:hover .key > div:nth-child(odd) {
-  background: var(--paper);
 }
 .key dt {
   font-weight: 600;
