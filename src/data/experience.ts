@@ -11,7 +11,7 @@ export interface Experience {
 export const experience: Experience[] = [
   {
     org: 'OpenDev',
-    role: 'Software Engineer',
+    role: 'Senior Software Engineer',
     period: 'Jan 2024 – Nov 2026',
     summary:
       'Remote work across a React and TypeScript front end, its back end and AWS infrastructure.',
