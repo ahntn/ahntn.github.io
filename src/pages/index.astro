@@ -35,7 +35,7 @@ const jsonLd = {
       <h1>{siteConfig.name}</h1>
       <p>{siteConfig.jobTitle}</p>
     </div>
-    <a class="btn" href={siteConfig.links.linkedin} rel="noopener">
+    <a class="btn" href={siteConfig.links.linkedin} target="_blank" rel="noopener">
       Contact on LinkedIn
     </a>
   </div>
@@ -107,7 +107,7 @@ const jsonLd = {
         <h2 id="contact">Contact</h2>
         <p class="prose">
           The best way to reach me is LinkedIn. I'm also the founder of{' '}
-          <a href={siteConfig.links.gambasoft} rel="noopener">
+          <a href={siteConfig.links.gambasoft} target="_blank" rel="noopener">
             Gambasoft
           </a>
           {
@@ -115,7 +115,12 @@ const jsonLd = {
           }
         </p>
         <p class="actions" style="margin-top:1rem">
-          <a class="btn btn-quiet" href={siteConfig.links.linkedin} rel="noopener">
+          <a
+            class="btn btn-quiet"
+            href={siteConfig.links.linkedin}
+            target="_blank"
+            rel="noopener"
+          >
             Message me on LinkedIn
           </a>
         </p>

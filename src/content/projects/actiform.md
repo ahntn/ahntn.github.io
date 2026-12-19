@@ -1,6 +1,6 @@
 ---
 title: 'actiform'
-summary: 'Headless XState form engine that re-renders one input per keystroke, even at 25,000 fields.'
+summary: 'Headless XState form engine with one actor per field, so typing re-renders only that input.'
 order: 1
 featured: true
 role: 'Author'
