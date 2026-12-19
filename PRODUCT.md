@@ -8,15 +8,15 @@ web
 
 ## Users
 
-Primary: recruiters and hiring managers screening for remote senior full-stack roles. They scan fast, decide in seconds whether to read on, and need to see who Anh is, what he does, and that he is open to full-time remote work.
+Primary: recruiters and hiring managers screening for remote senior full-stack roles. They scan fast, decide in seconds whether to read on, and need to see who Anh Tuan is, what he does, and that he is open to full-time remote work.
 
 Secondary: engineers who read the writing and the project architecture pages.
 
 ## Product Purpose
 
-A personal portfolio site for Anh Nguyen, a full-stack AI engineer building web products since 2015: React and TypeScript first, with Node.js and Python. It exists to get him a full-time remote role. Success is a recruiter or hiring manager reaching the contact link, the resume, or a project page within one visit.
+A personal portfolio site for Anh Tuan Nguyen, a full-stack AI engineer building web products since 2015: React and TypeScript first, with Node.js and Python. It exists to get him a full-time remote role. Success is a recruiter or hiring manager reaching the contact link, the resume, or a project page within one visit.
 
-Anh is also the founder of Gambasoft (https://gambasoft.com), a separate company site. This site links to it and does not copy it.
+Anh Tuan is also the founder of Gambasoft (https://gambasoft.com), a separate company site. This site links to it and does not copy it.
 
 ## Positioning
 
@@ -44,7 +44,7 @@ The portfolio is presented as software documentation: each app is a service with
 - Voice: plain, precise, a little dry. No hype, no buzzwords.
 - Concept: a software documentation site, technology-flavoured but readable in two seconds.
 - Anti-references: generic SaaS landing templates, purple gradients, glassmorphism, stock hero illustrations, and a copy of any existing portfolio.
-- Name: Anh Nguyen. Positioning line: "Full-stack AI engineer building web products since 2015. React and TypeScript first, with Node.js and Python."
+- Name: Anh Tuan Nguyen. Positioning line: "Full-stack AI engineer building web products since 2015. React and TypeScript first, with Node.js and Python."
 - Hiring line: "Open to full-time remote roles."
 
 ## Evidence on Hand

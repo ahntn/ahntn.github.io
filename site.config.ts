@@ -10,8 +10,8 @@ export const siteConfig = {
   base: '/',
 
   // Identity
-  name: 'Anh Nguyen',
-  title: 'Anh Nguyen — Full-Stack AI Engineer',
+  name: 'Anh Tuan Nguyen',
+  title: 'Anh Tuan Nguyen — Full-Stack AI Engineer',
   description:
     'Full-stack AI engineer building web products since 2015. React and TypeScript first, with Node.js and Python.',
   positioning:
