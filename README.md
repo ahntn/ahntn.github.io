@@ -6,7 +6,7 @@ Personal portfolio for Anh Nguyen. Static [Astro](https://astro.build) site, Typ
 
 ```bash
 pnpm install
-ppnpm run dev        # http://localhost:4321 (drafts and TODO boxes are visible)
+pnpm run dev        # http://localhost:4321 (drafts and TODO boxes are visible)
 ```
 
 Restart the dev server if new Tailwind classes do not appear after adding new files.
