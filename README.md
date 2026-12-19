@@ -5,19 +5,19 @@ Personal portfolio for Anh Nguyen. Static [Astro](https://astro.build) site, Typ
 ## Local development
 
 ```bash
-npm install
-npm run dev        # http://localhost:4321 (drafts and TODO boxes are visible)
+pnpm install
+ppnpm run dev        # http://localhost:4321 (drafts and TODO boxes are visible)
 ```
 
 Restart the dev server if new Tailwind classes do not appear after adding new files.
 
 | Command                                      | What it does                                           |
 | -------------------------------------------- | ------------------------------------------------------ |
-| `npm run build`                              | Build, index search (Pagefind), then fail if any `TODO:` is left |
-| `npm run check:links`                        | Verifies internal links and assets in `dist/`          |
-| `npm run lint` / `npm run format:check`      | ESLint / Prettier                                      |
-| `npm run check`                              | Astro and TypeScript type check                        |
-| `npm test`                                   | Everything above, in CI order                          |
+| `pnpm run build`                              | Build, index search (Pagefind), then fail if any `TODO:` is left |
+| `pnpm run check:links`                        | Verifies internal links and assets in `dist/`          |
+| `pnpm run lint` / `pnpm run format:check`      | ESLint / Prettier                                      |
+| `pnpm run check`                              | Astro and TypeScript type check                        |
+| `pnpm test`                                   | Everything above, in CI order                          |
 
 ## Configuration
 
@@ -51,11 +51,11 @@ Create `src/content/changelog/2026-02-01-short-title.md` with `title`, `date` an
 
 ## Search
 
-Search uses Pagefind. The index is built by `npm run build`, so search only works against a built site (`npm run build && npm run preview`), not in `npm run dev`.
+Search uses Pagefind. The index is built by `pnpm run build`, so search only works against a built site (`pnpm run build && pnpm run preview`), not in `pnpm run dev`.
 
 ## TODO placeholders
 
-Anything unknown is written as `TODO: ...`. It renders as a red dashed box in dev, and `npm run build` fails if one remains in published output (drafts are excluded). Find them with:
+Anything unknown is written as `TODO: ...`. It renders as a red dashed box in dev, and `pnpm run build` fails if one remains in published output (drafts are excluded). Find them with:
 
 ```bash
 grep -rn "TODO" src public site.config.ts
@@ -63,7 +63,7 @@ grep -rn "TODO" src public site.config.ts
 
 ## Resume
 
-Replace `public/resume.pdf` with the real file. The `/resume` page also has a printable HTML version (use the browser's print dialog).
+Replace `public/resume.pdf` with the real file. While it is the placeholder, production builds hide the download button. The `/resume` page also has a printable HTML version (use the browser's print dialog).
 
 ## Email
 
