@@ -1,0 +1,3 @@
+#!/bin/sh
+# Fast local checks in place of CI on work branches. Skip once with `git push --no-verify`.
+exec pnpm run check:fast
