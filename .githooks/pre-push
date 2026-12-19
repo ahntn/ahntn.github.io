@@ -1,3 +1,15 @@
 #!/bin/sh
 # Fast local checks in place of CI on work branches. Skip once with `git push --no-verify`.
+
+# IDEs and other apps run hooks without the shell profile, so load nvm to find pnpm.
+if ! command -v pnpm >/dev/null 2>&1; then
+  export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+  for nvm_script in "$NVM_DIR/nvm.sh" /opt/homebrew/opt/nvm/nvm.sh; do
+    if [ -s "$nvm_script" ]; then
+      . "$nvm_script"
+      break
+    fi
+  done
+fi
+
 exec pnpm run check:fast
