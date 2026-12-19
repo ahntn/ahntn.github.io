@@ -8,14 +8,14 @@ const projects = await getProjects();
 
 <Docs
   title="Projects"
-  description="Projects by Anh Nguyen, each written up as an architecture page: problem, architecture, stack, key decisions and what I learned."
+  description="Projects by Anh Nguyen, each written up as an architecture page: problem, architecture and key decisions."
   path="/projects"
   crumbs={[{ label: 'Home', href: '/' }, { label: 'Projects' }]}
 >
   <h1>Projects</h1>
   <p class="prose">
-    Each app is written up as an architecture page. Code for my Gambasoft apps is private,
-    so a project may have a demo and a write-up but no repository.
+    Open-source libraries and tools I have built, each with a short write-up of the
+    problem, architecture and key decisions.
   </p>
   <div class="plates" style="margin-top:2rem">
     {projects.map((project) => (
