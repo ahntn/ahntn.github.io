@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import Docs from '../layouts/Docs.astro';
 import Timeline from '../components/Timeline.astro';
 import SkillsTable from '../components/SkillsTable.astro';
+import { education } from '../data/experience';
 import { siteConfig } from '../../site.config';
 import { withBase } from '../lib/url';
 
@@ -11,6 +12,7 @@ const pdfIsPlaceholder = readFileSync('public/resume.pdf').includes('PLACEHOLDER
 const headings = [
   { slug: 'skills', text: 'Skills' },
   { slug: 'experience', text: 'Experience' },
+  { slug: 'education', text: 'Education' },
 ];
 ---
 
@@ -23,14 +25,16 @@ const headings = [
 >
   <h1>Resume</h1>
   <p class="no-print" style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem">
-    <a class="btn" href={withBase(siteConfig.resumePdf)} download>
-      Download PDF
-    </a>
+    {!pdfIsPlaceholder && (
+      <a class="btn" href={withBase(siteConfig.resumePdf)} download>
+        Download PDF
+      </a>
+    )}
     <button type="button" id="print-btn" class="btn btn-quiet">
       Print this page
     </button>
   </p>
-  {pdfIsPlaceholder && (
+  {pdfIsPlaceholder && import.meta.env.DEV && (
     <p class="todo-box no-print" style="margin-top:1rem">
       TODO: replace public/resume.pdf with your real resume.
     </p>
@@ -63,6 +67,9 @@ const headings = [
 
   <h2 id="experience">Experience</h2>
   <Timeline />
+
+  <h2 id="education">Education</h2>
+  <Timeline items={education} />
 
   <script>
     document.getElementById('print-btn')?.addEventListener('click', function onClick() {

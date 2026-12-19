@@ -2,11 +2,13 @@
 import Docs from '../layouts/Docs.astro';
 import Timeline from '../components/Timeline.astro';
 import SkillsTable from '../components/SkillsTable.astro';
+import { education } from '../data/experience';
 import { siteConfig } from '../../site.config';
 
 const headings = [
   { slug: 'skills', text: 'Skills' },
   { slug: 'experience', text: 'Experience' },
+  { slug: 'education', text: 'Education' },
   { slug: 'elsewhere', text: 'Elsewhere' },
 ];
 ---
@@ -39,6 +41,9 @@ const headings = [
 
   <h2 id="experience">Experience</h2>
   <Timeline />
+
+  <h2 id="education">Education</h2>
+  <Timeline items={education} />
 
   <h2 id="elsewhere">Elsewhere</h2>
   <ul class="inline-list">
